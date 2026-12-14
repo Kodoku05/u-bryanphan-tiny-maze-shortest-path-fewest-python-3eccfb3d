@@ -1,25 +1,13 @@
-
-import math
-import os
-import re
-import sys
-from collections import Counter, defaultdict, deque
-size, = os.listdir('/input')
-y = open('/output/' + size[:-2] + 'out', 'w')
-rows = open('/input/' + size)
-next(rows)
-for line in rows:
-        x, n = [int(token) for token in line.split()]
-        n += 1
-        line = rows.read(x * n) + '\n' * n
-        dist = [-(token>'#') for token in line]
-        start = line.find('S')
-        dist[start] = 0
-        queue = deque([start])
-        while queue:
-            node = queue.popleft()
-            for nxt in node + 1, node - 1, node - n, node + n:
-                if dist[nxt] == -1:
-                    dist[nxt] = dist[node] + 1
-                    queue.append(nxt)
-        print(dist[line.find('E')], file = y)
+import os,glob
+f=glob.glob(os.getenv('MAKEFUN_INPUT_DIR','/input')+'/*.in')[0]
+d=open(f).read().split();o=[];i=1
+for _ in range(int(d[0])):
+ r,c=map(int,d[i:i+2]);g=''.join(d[i+2:i+2+r]);i+=2+r
+ s,e=g.index('S'),g.index('E');q={s};v={s};a=-1;t=0
+ while q:
+  if e in q:a=t;break
+  q={n for p in q for n in(p-1,p+1,p-c,p+c)if 0<=n<len(g)and g[n]!='#'and n not in v and(abs(n-p)==c or n//c==p//c)}
+  v|=q;t+=1
+ o.append(str(a))
+p=os.path.join(os.getenv('MAKEFUN_OUTPUT_DIR','/output'),os.path.basename(f)[:-3]+'.out')
+open(p,'w').write('\n'.join(o))
